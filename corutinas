@@ -1,0 +1,32 @@
+import kotlinx.coroutines.*
+
+fun main() = runBlocking {
+    println("Iniciando cocina inteligente")
+
+    // Definimos un scope con el Dispatcher por defecto
+    val scope = CoroutineScope(Dispatchers.Default)
+
+    // Lanzamos las corrutinas en paralelo
+    val arroz = scope.launch {
+        delay(2000)
+        println("Arroz listo")
+    }
+
+    val papas = scope.launch {
+        delay(1500)
+        println("Papas listas")
+    }
+
+    val jugo = scope.launch {
+        delay(1000)
+        println("Jugo listo")
+    }
+
+    // Mientras tanto se prepara la mesa
+    println("Preparando la mesa")
+
+    // Esperamos que todas las tareas terminen
+    joinAll(arroz, papas, jugo)
+
+    println("Cocina completa")
+}
